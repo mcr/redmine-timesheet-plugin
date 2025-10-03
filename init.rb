@@ -1,5 +1,5 @@
 require 'redmine'
-require 'timesheet_plugin/permission_helper'
+require File.expand_path('../lib/timesheet_plugin/permission_helper', __FILE__)
 
 Redmine::Plugin.register :timesheet do
   name 'Timesheet Plugin'
