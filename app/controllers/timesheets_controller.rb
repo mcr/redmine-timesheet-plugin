@@ -17,7 +17,7 @@ class TimesheetsController < ApplicationController
   # GET /timesheet.json
   # GET /timesheet.csv
   def show
-    sort_init(@timesheet.query.sort_criteria.empty? ? [['spent_on', 'desc']] : @query.sort_criteria)
+    sort_init(@timesheet.query.sort_criteria.empty? ? [['spent_on', 'desc']] : @query.try(:sort_criteria))
     sort_update(@timesheet.query.sortable_columns)
 
     scope = @timesheet.query.results_scope(:order => sort_clause)
@@ -29,6 +29,8 @@ class TimesheetsController < ApplicationController
         @entries = scope.offset(@entry_pages.offset).limit(@entry_pages.per_page).to_a
         @total_hours = scope.sum(:hours).to_f
 
+	@query=@timesheet.query
+	
         render :layout => !request.xhr?
       }
       format.api  {
